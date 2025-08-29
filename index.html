@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enhanced HTML5 form demonstrating accessibility, validation, and semantic structure with tables, lists, and media." />
+  <title>Enhanced Form — HTML5 + Accessibility</title>
+</head>
+<body>
+  <header>
+    <h1>Event Registration — HTML5 Enhanced Form</h1>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#details">Event Details</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="overview">
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About This Page</h2>
+      <p>This page demonstrates a clean, accessible layout using semantic tags, a complete HTML5 form with validation, and well-structured content including lists, tables, and media.</p>
+
+      <h3>Key Features</h3>
+      <ul>
+        <li>Semantic landmarks: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+        <li>Accessible form with labels, descriptions, and required fields.</li>
+        <li>HTML5 validation: <code>required</code>, <code>pattern</code>, <code>type</code>, <code>min</code>/<code>max</code>, <code>step</code>, and <code>maxlength</code>.</li>
+        <li>SEO-friendly headings and descriptive text.</li>
+      </ul>
+
+      <h3>Steps to Complete</h3>
+      <ol>
+        <li>Review the event details.</li>
+        <li>Fill in the registration form.</li>
+        <li>Upload any required files.</li>
+        <li>Submit and check validation messages.</li>
+      </ol>
+    </section>
+
+    <aside aria-labelledby="media-heading">
+      <h2 id="media-heading">Media Preview</h2>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg" alt="A calm tabby cat sitting and looking at the camera" width="320" />
+        <figcaption>Sample image (with alt text) used to demonstrate media semantics.</figcaption>
+      </figure>
+      <figure>
+        <audio controls preload="metadata">
+          <source src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Bird_chirp.ogg" type="audio/ogg" />
+          Your browser does not support the audio element.
+        </audio>
+        <figcaption>Short audio clip used as media example.</figcaption>
+      </figure>
+    </aside>
+
+    <section id="details" aria-labelledby="details-heading">
+      <h2 id="details-heading">Event Details &amp; Pricing</h2>
+
+      <table>
+        <caption>Ticket Types and Early-Bird Pricing</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ticket</th>
+            <th scope="col">Includes</th>
+            <th scope="col">Early-Bird Price</th>
+            <th scope="col">Standard Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Standard</th>
+            <td>Talks, Expo Floor</td>
+            <td>$49</td>
+            <td>$79</td>
+          </tr>
+          <tr>
+            <th scope="row">Pro</th>
+            <td>Talks, Workshops, Expo Floor</td>
+            <td>$99</td>
+            <td>$129</td>
+          </tr>
+          <tr>
+            <th scope="row">VIP</th>
+            <td>All Access, Speaker Lounge</td>
+            <td>$199</td>
+            <td>$249</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>What is included in workshops?</summary>
+        <p>Hands-on sessions with mentors, downloadable materials, and Q&amp;A.</p>
+      </details>
+    </section>
+
+    <section id="register" aria-labelledby="register-heading">
+      <h2 id="register-heading">Register Now</h2>
+      <p id="form-help">All fields marked with <span aria-hidden="true">*</span> are required. Errors will be announced below.</p>
+      <div aria-live="polite" aria-atomic="true" id="status-region"></div>
+
+      <!-- Complete HTML5 form -->
+      <form action="#" method="post" autocomplete="on" aria-describedby="form-help">
+        <fieldset>
+          <legend>Account Information</legend>
+
+          <p>
+            <label for="userId">User ID (readonly)</label><br />
+            <input type="text" id="userId" name="userId" value="USR-2025-001" readonly aria-readonly="true" />
+          </p>
+
+          <p>
+            <label for="email">Email <span aria-hidden="true">*</span></label><br />
+            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+          </p>
+
+          <p>
+            <label for="password">Password <span aria-hidden="true">*</span></label><br />
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="At least 8 characters"
+              required
+              minlength="8"
+              autocomplete="new-password"
+            />
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Personal Details</legend>
+
+          <p>
+            <label for="fullName">Full Name <span aria-hidden="true">*</span></label><br />
+            <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" required autocomplete="name" maxlength="80" />
+          </p>
+
+          <p>
+            <label for="tel">Phone <span aria-hidden="true">*</span></label><br />
+            <input
+              type="tel"
+              id="tel"
+              name="tel"
+              placeholder="+254712345678"
+              required
+              autocomplete="tel"
+              pattern="^\+?[0-9]{10,15}$"
+              title="Enter a valid phone number, digits only, optionally starting with + (10–15 digits)."
+              inputmode="tel"
+            />
+          </p>
+
+          <p>
+            <label for="website">Personal Website</label><br />
+            <input type="url" id="website" name="website" placeholder="https://example.com" inputmode="url" autocomplete="url" />
+          </p>
+
+          <p>
+            <label for="dob">Date of Birth</label><br />
+            <input type="date" id="dob" name="dob" max="2015-12-31" />
+          </p>
+
+          <p>
+            <label for="favColor">Favorite Color</label><br />
+            <input type="color" id="favColor" name="favColor" value="#4f46e5" />
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Address</legend>
+
+          <p>
+            <label for="address1">Address Line 1 <span aria-hidden="true">*</span></label><br />
+            <input type="text" id="address1" name="address1" placeholder="123 Example St" required autocomplete="address-line1" />
+          </p>
+
+          <p>
+            <label for="city">City <span aria-hidden="true">*</span></label><br />
+            <input type="text" id="city" name="city" placeholder="Nairobi" required autocomplete="address-level2" />
+          </p>
+
+          <p>
+            <label for="postal">Postal Code</label><br />
+            <input type="text" id="postal" name="postal" placeholder="00100" inputmode="numeric" autocomplete="postal-code" pattern="^[0-9]{4,6}$" title="Enter 4 to 6 digits." />
+          </p>
+
+          <p>
+            <label for="country">Country <span aria-hidden="true">*</span></label><br />
+            <input list="country-list" id="country" name="country" placeholder="Select or type a country" required autocomplete="country-name" />
+            <datalist id="country-list">
+              <option value="Kenya"></option>
+              <option value="Uganda"></option>
+              <option value="Tanzania"></option>
+              <option value="Rwanda"></option>
+              <option value="Ethiopia"></option>
+            </datalist>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ticket &amp; Preferences</legend>
+
+          <p>
+            <label for="ticket">Ticket Type <span aria-hidden="true">*</span></label><br />
+            <select id="ticket" name="ticket" required>
+              <optgroup label="General">
+                <option value="">Select one…</option>
+                <option value="standard">Standard</option>
+                <option value="pro">Pro</option>
+              </optgroup>
+              <optgroup label="Premium">
+                <option value="vip">VIP</option>
+              </optgroup>
+            </select>
+          </p>
+
+          <fieldset>
+            <legend>Dietary Preference</legend>
+            <p>
+              <input type="radio" id="diet-none" name="diet" value="none" checked />
+              <label for="diet-none">No preference</label>
+            </p>
+            <p>
+              <input type="radio" id="diet-veg" name="diet" value="vegetarian" />
+              <label for="diet-veg">Vegetarian</label>
+            </p>
+            <p>
+              <input type="radio" id="diet-vegan" name="diet" value="vegan" />
+              <label for="diet-vegan">Vegan</label>
+            </p>
+            <p>
+              <input type="radio" id="diet-halal" name="diet" value="halal" />
+              <label for="diet-halal">Halal</label>
+            </p>
+          </fieldset>
+
+          <p>
+            <input type="checkbox" id="terms" name="terms" required />
+            <label for="terms">I agree to the terms and conditions <span aria-hidden="true">*</span></label>
+          </p>
+
+          <p>
+            <label for="skill">Experience Level (range)</label><br />
+            <input type="range" id="skill" name="skill" min="0" max="10" step="1" value="5" />
+          </p>
+
+          <p>
+            <label for="seats">Number of Seats</label><br />
+            <input type="number" id="seats" name="seats" min="1" max="10" step="1" value="1" />
+          </p>
+
+          <p>
+            <label for="sessionTime">Preferred Session Time</label><br />
+            <input type="time" id="sessionTime" name="sessionTime" />
+          </p>
+
+          <p>
+            <label for="arrival">Arrival Date &amp; Time</label><br />
+            <input type="datetime-local" id="arrival" name="arrival" />
+          </p>
+
+          <p>
+            <label for="topics">Topics of Interest</label><br />
+            <textarea id="topics" name="topics" rows="4" maxlength="300" placeholder="Tell us what you'd like to learn..."></textarea>
+          </p>
+
+          <p>
+            <label for="resume">Upload Resume/Proof (PDF or image)</label><br />
+            <input type="file" id="resume" name="resume" accept=".pdf,image/*" />
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Submit Registration</button>
+          <button type="reset">Reset</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      <dl>
+        <dt>Do I need to create an account?</dt>
+        <dd>No, but providing an email helps us send your ticket and updates.</dd>
+        <dt>Is there on-site parking?</dt>
+        <dd>Yes, limited spots are available on a first-come basis.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Event Co. <abbr title="All Rights Reserved">ARR</abbr>.</p>
+  </footer>
+</body>
+</html>
